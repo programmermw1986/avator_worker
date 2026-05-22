@@ -1,0 +1,283 @@
+.empchat-page {
+  display: flex;
+  height: 100vh;
+  background: var(--bg);
+}
+
+.empchat-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--border-light);
+}
+
+.empchat-topbar {
+  height: var(--header-height);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.empchat-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.empchat-back {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.empchat-back:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.empchat-ai-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.empchat-ai-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empchat-ai-dept {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.empchat-topbar-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.empchat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empchat-msg {
+  display: flex;
+  gap: 10px;
+  max-width: 75%;
+}
+
+.empchat-msg.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.empchat-msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.empchat-msg-bubble {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.empchat-msg.ai .empchat-msg-bubble {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  border-top-left-radius: var(--radius-sm);
+}
+
+.empchat-msg.user .empchat-msg-bubble {
+  background: var(--gradient-accent);
+  color: white;
+  border-top-right-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.15);
+}
+
+.empchat-input-area {
+  padding: 14px 20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.empchat-input {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text);
+  outline: none;
+  transition: all 0.15s;
+}
+
+.empchat-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.empchat-send {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.empchat-send:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.3);
+}
+
+.empchat-send:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.empchat-username {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-left: 6px;
+  opacity: 0.8;
+}
+
+.panel-title.collapsible {
+  cursor: pointer;
+  user-select: none;
+}
+
+.panel-title.collapsible:hover {
+  color: var(--text);
+}
+
+.collapse-arrow {
+  margin-left: auto;
+  transition: transform 0.2s;
+  stroke: var(--text-muted);
+}
+
+.collapse-arrow.expanded {
+  transform: rotate(180deg);
+}
+
+.thought-chain {
+  margin-top: 12px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 10px;
+}
+
+.thought-chain-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.thought-chain-logs {
+  max-height: 160px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.thought-log {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  animation: thoughtFadeIn 0.3s ease;
+}
+
+.thought-log-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  opacity: 0.6;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.3);
+}
+
+.thought-log-text {
+  line-height: 1.4;
+}
+
+@keyframes thoughtFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.completed-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.completed-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+}
+
+.completed-task-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.completed-task-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
